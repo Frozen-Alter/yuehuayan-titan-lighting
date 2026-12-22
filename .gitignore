@@ -1,3 +1,4 @@
 *.sqlite
 __pycache__/
 Titan_AI.zip
+photos/
