@@ -1,43 +1,15 @@
-# Avolites Titan 模拟器中文入门教程（v10.1）
+# Avolites Titan 模拟器入门教程（v11.1）
 
-> 适用软件：Titan PC Suite v10.1（已安装于 `C:\Program Files (x86)\Avolites\`）
-> 适用场景：无实体控台，用电脑学习 Titan 系统、预编演出、配合 Visualiser 预演
+本项目使用 Titan PC Suite 11.1 和 Tiger Touch 面板。首次预演可直接加载演出版，核对推杆位置和 Cue 触发。第 3 至 5 节供练习配接、素材和编程时查阅。
 
----
+## 1. 启动模拟器并打开演出版
 
-## 目录
+1. 在 Windows 开始菜单打开 **Avolites → Titan Simulator**，选择 **Tiger Touch**。将虚拟面板（Virtual Panel）和触摸屏窗口并排显示。
+2. 如有未保存的修改，先保存当前工程。按 **Disk → Load Show**，加载 `shows/xjc2_CueLists_v1.d4z` 的副本。保留控台原始备份，练习时另存工程。
+3. 在 **RollerA 第 2 页**找到第 1 根推杆，确认名称为「02 黎明前线」、用户号为 2001。在 Playback View 中对照[全部节目编程清单](全部节目编程清单.md)检查触发和偏移。
+4. 试播时先检查首条是否已随推杆启动，避免重复按 Go。正常速度下，第二条应在首条启动 13 秒后触发。
 
-1. 启动与激活
-2. 界面与基本操作约定
-3. 配灯（Patch）
-4. 控制灯具与素材（Palette / Group）
-5. 编程序（Cue / Chase）
-6. Visualiser 3D 预演
-7. 保存与加载演出（Show）
-8. 常见问题
-
----
-
-## 1. 启动与激活
-
-### 启动顺序（重要）
-
-1. 开始菜单 → **Avolites** → **Titan Simulator**
-2. 稍等片刻，任务栏会先出现一个 **Titan Mobile 窗口** —— 这个窗口**不能关闭**，使用期间必须一直开着，否则模拟器会输出随机乱码 DMX
-3. 随后出现 Titan 启动界面，选择要模拟的控台面板：
-   - **Tiger Touch**（老虎触摸，国内最常用，推荐新手）
-   - **Pearl Expert**（珍珠专家）
-   - **Titan Mobile**（无屏幕的面板）
-   - **Sapphire Touch**（蓝宝石）
-   - **Arena** / **Quartz** 等
-4. 用鼠标点击面板上的按键和屏幕即可操作，也可以用实体键盘快捷键
-
-### 首次激活
-
-- 首次运行会弹出 **Authenticator** 激活窗口
-- 联网激活：输入 Avolites 官网账号密码即可（需先在 avolites.com 免费注册）
-- 手动激活：记下窗口中的机器码（形如 XXXX-XXXX-XXXX），到官网登录后换取激活码填回
-- 激活后保持系统日期时间正确，以后离线也能用
+> 离线预演时请断开现场 DMX 输出。模拟器的 Offline 模式可能周期性输出随机 DMX 值。
 
 ---
 
@@ -58,7 +30,7 @@
 | Palette | 素材菜单（颜色/图案/位置等） |
 | Group | 灯组 |
 | Record | 记录程序 |
-| Playback | 回放缓存（推杆程序） |
+| Playback | 回放已录制的程序 |
 | Clear | 清空编程器 |
 | Copy / Move / Delete | 复制/移动/删除 |
 | Time | 设置时间参数 |
@@ -76,31 +48,17 @@
 
 ## 3. 配灯（Patch）
 
-配灯 = 告诉控台"接了哪些灯、各在什么地址"。
+加载 xjc2 工程后，按 **Open/View → Patch** 打开 Patch View。对照 [xjc2 配接表](xjc2配接表.md)核对灯号、模式、DMX 线路和起始地址。工程已有 46 台灯具的配接，正常预演无需重新配灯。
 
-### 3.1 进入配灯
+### 3.1 在练习工程中新增灯具
 
-1. 按 **Patch** 键 → 屏幕菜单选 **Patch Fixtures**（配接灯具）
-2. 厂商列表中选择灯具厂商，如 **Generic**（通用）→ **Dimmer**（调光），或具体厂商如 Martin、Robe、Clay Paky 等
-3. 选择具体型号和通道模式（Mode），如 16bit / Standard
+1. 按 **Patch**，选择厂商、灯具型号和通道模式。
+2. 设置 DMX 线路、起始地址、数量和用户编号。先确认所需通道没有被其他灯具占用。
+3. 选择空闲灯具位置完成配接，返回 Patch View 复查。
 
-### 3.2 设置参数
+### 3.2 自定义灯库
 
-- **DMX Line**：DMX 线路，默认 Line 1
-- **Address**：起始地址，如 1、17、33……（按灯具通道数间隔）
-- **数量**：一次可配多台灯（连续排地址）
-- **User Number**：用户编号（选灯时用的号码），一般保持默认自动编号
-
-### 3.3 完成配灯
-
-- 点击屏幕右下角 **Patch Fixture** 确认
-- 按 **Exit** 返回，打开 **Fixture** 窗口可看到已配的灯具列表
-
-### 3.4 找不到的灯具（灯库导入）
-
-- 下载 `.d4` / `.r20` 灯库文件，放入 `C:\Program Files (x86)\Avolites\Titan\FixtureLibrary`
-- 或用开始菜单的 **Personality Builder** 自己编写灯库
-- 重启模拟器后即可在 Patch 列表中找到
+本项目的 3 个灯库文件保存在 [Personalities](../Personalities/) 中。若模拟器找不到对应型号，将所需文件复制到当前 Windows 用户的「文档」目录下的 `Titan\Personalities\`，再重启模拟器并核对型号与模式。
 
 ---
 
@@ -109,7 +67,7 @@
 ### 4.1 选灯与定位
 
 1. 在 **Fixture** 窗口点击灯具，或数字键盘输入灯号 + **Enter**
-2. 按 **Locate**：灯具点亮、光路回中（Pan/Tilt 归零、亮度开满）
+2. 按 **Locate**：调用灯具的定位状态，观察亮度与方向
 3. 鼠标拖动屏幕上的 **编码轮** 调整属性：Dimmer（亮度）、Pan/Tilt（XY）、Color（颜色）、Gobo（图案）……
 
 ### 4.2 属性切换
@@ -134,13 +92,13 @@
 
 ---
 
-## 5. 编程序（Cue / Chase）
+## 5. 录制程序（Cue / Chase）
 
 ### 5.1 记录单步场景（Cue）
 
 1. 选灯、调效果
 2. 按 **Record** → 屏幕出现记录选项：
-   - **Record by Fixture**：按灯具记录（推荐，换灯号不影响）
+   - **Record by Fixture**：按灯具记录
    - **Record by Channel**：按通道记录
 3. 点击一个空 **Playback 推杆** 上方的按键 → 完成记录
 4. 按 **Clear** 清空编程器
@@ -148,11 +106,9 @@
 
 ### 5.2 编追逐效果（Chase）
 
-1. 做好第一步效果 → **Record** → 点推杆键，记录为第 1 步
-2. 改效果（比如换个位置/颜色）→ **Record** → 屏幕选 **Append Step**（追加步骤）→ 同一推杆
-3. 重复追加多步
-4. 推起推杆，灯按步骤循环跑动
-5. 调整跑速：推杆上方转轮 / **Time** 菜单设置 Speed、Xfade（交叉淡化）
+1. 按 **Record → Create Chase**，选择空闲推杆。
+2. 调好第一步效果，按该推杆的选择键保存。逐步调整灯光，重复按同一选择键保存后续步骤。
+3. 按 **Exit** 结束录制，清空编程器后试播，调整速度和交叉淡化时间。
 
 ### 5.3 内置效果（Shapes）
 
@@ -167,71 +123,33 @@
 
 ---
 
-## 6. Visualiser 3D 预演
+## 6. 用 Capture Visualiser 预演
 
-Visualiser（Capture 内核）可以在电脑里建一个虚拟舞台，实时看到灯光效果。
+1. 在 **Open Workspace Window** 中打开 **Capture Visualiser**。
+2. 检查灯具模型、位置和朝向是否与舞台相符。可通过 Capture Visualiser Settings 调整舞台和视角。
+3. 选中一组灯具，检查亮度、颜色和位置。按 **Clear** 后回放节目，观察灯光变化与音乐标识是否对齐。
 
-### 6.1 打开 Visualiser
+预演结果需在彩排时复核，尤其是光束方向、花纹和移动范围。
 
-1. 点击工作区右上方的 **打开工作区窗口**（Open Workspace Window）
-2. 翻页（Next）找到 **Visualiser**，点击调出窗口
-3. 窗口右上角 **!** 号按钮可切换视图布局：左上/右上/全屏/四分屏等
+## 7. 保存与重新加载
 
-### 6.2 灯具自动出现
-
-- 配好灯（Patch）后，灯具会**自动**出现在 Visualiser 里
-- 选中灯具后可拖动改变排列位置、朝向，模拟真实舞台吊挂
-
-### 6.3 视角操作
-
-- 鼠标左键拖动：旋转视角
-- 右键拖动 / 滚轮：平移、缩放
-- 常用视角：Front（正面）、Top（顶视）、Camera 预设位
-
-### 6.4 实时联动
-
-- 控台里做的任何操作（Locate、跑 Chase、Shapes）都会实时反映在 Visualiser 中
-- 无实体灯光时，这就是最好的编程验证工具
-
-### 6.5 外部可视化软件
-
-- 也可通过 **Art-Net / sACN** 把 DMX 输出到 Capture、WYSIWYG、LightConverse 等专业软件
-- 注意：无硬件时模拟器会周期性发送随机干扰值（spoiler），干扰过后再继续编程
-
----
-
-## 7. 保存与加载演出（Show）
-
-### 保存
-
-- 按 **Disk**（或菜单里的 Show 选项）→ **Save Show**
-- 输入演出名 → 确认，保存为 `.d4z` 文件
-- 建议另存一份到 U 盘：演出文件可直接拷到任何 Titan 实体控台加载
-
-### 加载
-
-- **Disk** → **Load Show** → 选择演出文件
-- 控台演出文件在模拟器与实体控台（Tiger Touch、Pearl Expert 等）之间完全通用
-
----
+- **保存**　按 **Disk → Save Show**，为练习工程取独立名称，保留原始工程和演出版。
+- **复查**　通过 **Disk → Load Show** 重新打开刚保存的副本，核对推杆页、首条触发和末条停留状态。
 
 ## 8. 常见问题
 
-**Q：打开软件后输出乱码 / 灯具不受控乱跳？**
-A：检查任务栏的 Titan Mobile 窗口是否被关了；或者被 spoiler 干扰，等几秒恢复。正确启动顺序见第 1 节。
+**找不到节目推杆怎么办？**
 
-**Q：提示 Dongle Not Found？**
-A：模拟器模式可忽略；若接了 T1/T2/Mobile 硬件，打开 **Usb Expert Console** → Service → Update Now 更新固件。
+先核对文件名。原始备份和素材版都没有这 24 个节目列表。打开演出版后，检查 RollerA 第 2–4 页，按用户号 2001–2024 查找。
 
-**Q：找不到某品牌灯具？**
-A：到 Avolites 官网下载 Fixture Library 灯库包，或用 Personality Builder 自写灯库，放入 FixtureLibrary 目录后重启软件。
+**为什么列表会停在某一步？**
 
-**Q：推杆推起来没反应？**
-A：先按 **Clear** 清空编程器；确认推杆页（Page）没翻错；确认程序记录时选的是该推杆。
+在 Playback View 中查看下一条 Cue 的触发设置。Wait For Go 需要人工触发。With Previous 按上一条的开始时间计算偏移。各节目的具体设置见[全部节目编程清单](全部节目编程清单.md)。
 
-**Q：模拟器能控制真灯吗？**
-A：可以。通过网口 Art-Net / sACN 节点输出 DMX；接 Editor AvoKey / T1 / T2 后无干扰输出。
+**找不到灯具型号怎么办？**
+
+按第 3 节检查自定义灯库目录，重启模拟器后在 Patch 菜单中确认厂商、型号与通道模式。
 
 ---
 
-*教程整理：基于 Avolites Titan v10.1 官方手册及国内控台教学资料*
+通用操作参考 [Avolites Titan 系列手册](https://www.avolites.com/Portals/0/downloads/manuals/titansuite/TitanManualV11.0.pdf)中的模拟器、配接、Chase、Capture Visualiser 和用户灯库章节。项目的推杆位置和触发参数以演出版工程为准。

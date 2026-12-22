@@ -11,8 +11,8 @@
 | 目录 | 内容 |
 |---|---|
 | `shows/` | 演出工程：控台原始备份、素材版、Cue List 版（演出用） |
-| `docs/` | 灯光总表（Excel）、配接表、[全部节目编程清单](docs/全部节目编程清单.md)（含《黎明前线》）、模拟器入门教程 |
-| `scripts/` | Python 生成工具（仅标准库）：`titan_show.py` 工程分析、`build_palettes.py` 素材生成、`build_cuelists.py` Cue List 生成 |
+| `docs/` | 灯光总表（Excel）、[配接表](docs/xjc2配接表.md)、[全部节目编程清单](docs/全部节目编程清单.md)、[模拟器入门教程](docs/Titan模拟器入门教程.md) |
+| `scripts/` | `build_palettes.py` 生成素材，`build_cuelists.py` 生成节目列表。`titan_show.py` 仅用于归档示例，不适用于 xjc2 工程。 |
 | `Personalities/` | 自定义灯库：Dovefen DF354-B 帕灯、GTD-230 BEAM 光束灯、Generic Dimmer |
 
 早期试验和格式参考工程已移至仓库同级的 `yuehuayan-titan-lighting-archive/`，分别位于 `archive/v2/` 和 `references/`。《黎明前线》单曲旧稿归档在同一目录下的 `docs/`，演出时统一查阅总清单。归档中的 `SHA256SUMS.txt` 可用于校验文件。

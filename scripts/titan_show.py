@@ -1,4 +1,8 @@
-"""Offline Titan 10.1 sample editor. Python 3.9+, standard library."""
+"""Offline editor for archived Titan samples with a lowercase show.xml entry.
+
+Only the two reference samples identified by DEMO and TEST can be edited.
+The xjc2 production shows use a different layout and are not supported.
+Python 3.9+, standard library."""
 import argparse
 import hashlib
 import io
@@ -168,4 +172,3 @@ def main():
 
 if __name__=='__main__':
     main()
-
